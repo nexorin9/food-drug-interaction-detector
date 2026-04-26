@@ -1,0 +1,114 @@
+{
+  "interactions": [
+    {
+      "id": "CH001",
+      "drugName": "人参",
+      "aliases": ["生晒参", "红参", "野山参", " ginseng"],
+      "foodCategory": "萝卜类",
+      "foodExamples": ["白萝卜", "胡萝卜", "青萝卜"],
+      "riskLevel": "medium",
+      "description": "人参补气，萝卜下气，两者同食降低人参补气效果",
+      "suggestion": "服用人参时避免食用萝卜，间隔2小时以上",
+      "mechanism": "人参皂苷与萝卜中的酶类发生反应，降低人参生物利用度"
+    },
+    {
+      "id": "CH002",
+      "drugName": "甘草",
+      "aliases": ["炙甘草", "粉甘草", " licorice"],
+      "foodCategory": "海藻类",
+      "foodExamples": ["海带", "紫菜", "海藻", "昆布"],
+      "riskLevel": "high",
+      "description": "甘草与海藻联用可能引起水钠潴留、血压升高",
+      "suggestion": "心肾功能不全者避免同用，服用利尿剂者慎用",
+      "mechanism": "甘草酸与海藻中碘离子协同作用，影响水电解质平衡"
+    },
+    {
+      "id": "CH003",
+      "drugName": "何首乌",
+      "aliases": ["首乌", "夜交藤"],
+      "foodCategory": "葱蒜类",
+      "foodExamples": ["大蒜", "洋葱", "葱", "韭菜"],
+      "riskLevel": "medium",
+      "description": "葱蒜辛温，与何首乌滋补作用相冲，可能引起不适",
+      "suggestion": "服用何首乌期间宜清淡饮食",
+      "mechanism": "中医认为辛温发散之物与补益药性相克"
+    },
+    {
+      "id": "CH004",
+      "drugName": "茯苓",
+      "aliases": ["云苓", "松苓", "茯灵"],
+      "foodCategory": "醋",
+      "foodExamples": ["食醋", "陈醋", "香醋", "米醋"],
+      "riskLevel": "medium",
+      "description": "醋有机酸与茯苓多糖结合，降低茯苓利水渗湿功效",
+      "suggestion": "服用茯苓时避免大量食醋",
+      "mechanism": "醋酸与茯苓多糖发生酯化反应，降低活性成分溶出"
+    },
+    {
+      "id": "CH005",
+      "drugName": "地黄",
+      "aliases": ["生地黄", "熟地黄", "地黄"],
+      "foodCategory": "葱蒜类",
+      "foodExamples": ["大蒜", "洋葱", "葱", "韭菜"],
+      "riskLevel": "low",
+      "description": "葱蒜辛散，与地黄滋阴作用略有冲突",
+      "suggestion": "服用地黄期间宜少食辛散之物",
+      "mechanism": "中医理论中辛散与滋阴药性存在一定冲突"
+    },
+    {
+      "id": "CH006",
+      "drugName": "藜芦",
+      "aliases": ["黑藜芦", "山葱"],
+      "foodCategory": "人参类滋补药",
+      "foodExamples": ["人参", "党参", "西洋参", "太子参"],
+      "riskLevel": "high",
+      "description": "中药「十八反」明确记载：诸参反藜芦，联用可能引起毒性反应",
+      "suggestion": "严格禁止人参类与藜芦同用，间隔至少3天",
+      "mechanism": "藜芦与人参皂苷发生化学反应，产生毒性物质"
+    },
+    {
+      "id": "CH007",
+      "drugName": "乌头（川乌/草乌/附子）",
+      "aliases": ["川乌", "草乌", "附子", "乌头碱"],
+      "foodCategory": "豆类",
+      "foodExamples": ["黄豆", "黑豆", "豆浆", "豆腐"],
+      "riskLevel": "high",
+      "description": "乌头类有毒，与豆类同用可能增加毒性风险",
+      "suggestion": "服用乌头类药物时严格避免豆类食品",
+      "mechanism": "豆类蛋白与乌头碱产生协同毒性作用"
+    },
+    {
+      "id": "CH008",
+      "drugName": "珍珠",
+      "aliases": ["珍珠粉", "真珠"],
+      "foodCategory": "含草酸食物",
+      "foodExamples": ["菠菜", "苋菜", "空心菜", "茶"],
+      "riskLevel": "medium",
+      "description": "珍珠中钙质与草酸结合形成草酸钙沉淀，降低吸收",
+      "suggestion": "服用珍珠粉时避免与富含草酸的食物同服",
+      "mechanism": "草酸与珍珠中的碳酸钙形成不溶性草酸钙"
+    },
+    {
+      "id": "CH009",
+      "drugName": "阿胶",
+      "aliases": ["驴皮胶", "阿胶珠"],
+      "foodCategory": "浓茶",
+      "foodExamples": ["浓茶", "咖啡", "酒精饮料"],
+      "riskLevel": "medium",
+      "description": "浓茶咖啡影响阿胶补血功效的吸收",
+      "suggestion": "服用阿胶时避免饮用浓茶、咖啡",
+      "mechanism": "鞣酸与阿胶中蛋白质结合形成不溶性复合物"
+    },
+    {
+      "id": "CH010",
+      "drugName": "鹿茸",
+      "aliases": ["鹿茸片", "鹿茸粉"],
+      "foodCategory": "水果类",
+      "foodExamples": ["柿子", "李子", "山楂", "石榴"],
+      "riskLevel": "medium",
+      "description": "酸性水果与鹿茸温补作用相冲，影响吸收",
+      "suggestion": "服用鹿茸时宜清淡，避免大量酸性水果",
+      "mechanism": "中医认为酸涩食物收敛，与温补药性相克"
+    }
+  ]
+}

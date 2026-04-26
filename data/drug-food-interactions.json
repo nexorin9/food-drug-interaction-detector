@@ -1,0 +1,148 @@
+{
+  "interactions": [
+    {
+      "id": "INT001",
+      "drugName": "华法林",
+      "aliases": ["warfarin", "可密定", "泮塔韦"],
+      "foodCategory": "高维生素K食物",
+      "foodExamples": ["菠菜", "猪肝", "绿茶", "花椰菜", "羽衣甘蓝", "莴苣"],
+      "nutrient": "维生素K",
+      "riskLevel": "high",
+      "description": "华法林为维生素K拮抗剂，高维生素K食物会减弱抗凝血效果，增加血栓风险",
+      "suggestion": "保持稳定的维生素K摄入，避免大幅波动。定期监测INR值。",
+      "mechanism": "维生素K是凝血因子的前体物质，与华法林竞争性抑制"
+    },
+    {
+      "id": "INT002",
+      "drugName": "苯乙肼",
+      "aliases": ["phenelzine", "拿地尔"],
+      "foodCategory": "酪胺食物",
+      "foodExamples": ["奶酪", "葡萄酒", "啤酒", "腌肉", "酱油", "发酵食品"],
+      "nutrient": "酪胺",
+      "riskLevel": "high",
+      "description": "MAO抑制剂与酪胺反应导致高血压危象",
+      "suggestion": "严格避免所有发酵、腌制食品。咨询医生更换药物。",
+      "mechanism": "酪胺在肠道被MAO分解，抑制MAO导致酪胺吸收入血，促去甲肾上腺素释放"
+    },
+    {
+      "id": "INT003",
+      "drugName": "阿司匹林",
+      "aliases": ["aspirin", "乙酰水杨酸", "拜阿司匹林"],
+      "foodCategory": "酒精",
+      "foodExamples": ["白酒", "啤酒", "葡萄酒", "含酒精饮料"],
+      "nutrient": "酒精",
+      "riskLevel": "medium",
+      "description": "酒精增加阿司匹林对胃黏膜的刺激，增加消化道出血风险",
+      "suggestion": "服药期间避免饮酒或严格限制酒精摄入",
+      "mechanism": "酒精和阿司匹林均刺激胃黏膜，协同损伤胃黏膜屏障"
+    },
+    {
+      "id": "INT004",
+      "drugName": "阿托伐他汀",
+      "aliases": ["atorvastatin", "立普妥"],
+      "foodCategory": "西柚/西柚汁",
+      "foodExamples": ["西柚", "葡萄柚", "西柚汁"],
+      "nutrient": "呋喃香豆素",
+      "riskLevel": "high",
+      "description": "西柚抑制CYP3A4酶，增加他汀血药浓度，增加肌病风险",
+      "suggestion": "服药期间避免食用西柚及饮用西柚汁",
+      "mechanism": "呋喃香豆素抑制肠道CYP3A4酶代谢，增加他汀类药物吸收"
+    },
+    {
+      "id": "INT005",
+      "drugName": "辛伐他汀",
+      "aliases": ["simvastatin", "舒降之", "新托妥"],
+      "foodCategory": "西柚/西柚汁",
+      "foodExamples": ["西柚", "葡萄柚", "西柚汁"],
+      "nutrient": "呋喃香豆素",
+      "riskLevel": "high",
+      "description": "西柚抑制CYP3A4酶，显著增加辛伐他汀血药浓度",
+      "suggestion": "服药期间严格避免西柚及西柚汁",
+      "mechanism": "辛伐他汀经CYP3A4代谢，西柚抑制该酶导致药物蓄积"
+    },
+    {
+      "id": "INT006",
+      "drugName": "环丙沙星",
+      "aliases": ["ciprofloxacin", "西普迪", "环丙沙星片"],
+      "foodCategory": "含钙食物",
+      "foodExamples": ["牛奶", "奶酪", "酸奶", "钙片", "豆腐"],
+      "nutrient": "钙离子",
+      "riskLevel": "medium",
+      "description": "钙离子与环丙沙星形成络合物，显著降低药物吸收",
+      "suggestion": "环丙沙星应与含钙食物间隔2小时以上服用",
+      "mechanism": "四环素类和氟喹诺酮类与多价阳离子形成难溶性螯合物"
+    },
+    {
+      "id": "INT007",
+      "drugName": "多西环素",
+      "aliases": ["doxycycline", "多西环素胶囊", "强力霉素"],
+      "foodCategory": "含钙食物",
+      "foodExamples": ["牛奶", "奶酪", "酸奶", "钙片"],
+      "nutrient": "钙离子",
+      "riskLevel": "medium",
+      "description": "钙离子与多西环素结合形成不溶性络合物，降低生物利用度",
+      "suggestion": "多西环素应与含钙食物间隔2小时以上服用",
+      "mechanism": "四环素类与多价阳离子（钙、镁、铁、铝）在肠道形成不吸收络合物"
+    },
+    {
+      "id": "INT008",
+      "drugName": "左氧氟沙星",
+      "aliases": ["levofloxacin", "可乐必妥", "左氧氟沙星片"],
+      "foodCategory": "含钙食物",
+      "foodExamples": ["牛奶", "奶酪", "酸奶", "钙片"],
+      "nutrient": "钙离子",
+      "riskLevel": "medium",
+      "description": "钙离子与左氧氟沙星螯合，降低抗菌效果",
+      "suggestion": "左氧氟沙星应与含钙食物间隔2小时以上服用",
+      "mechanism": "氟喹诺酮类与多价阳离子形成胃肠道螯合物，减少吸收"
+    },
+    {
+      "id": "INT009",
+      "drugName": "地高辛",
+      "aliases": ["digoxin", "狄戈辛", "异羟基洋地黄毒苷"],
+      "foodCategory": "高纤维食物",
+      "foodExamples": ["燕麦", "糙米", "全麦面包", "豆类"],
+      "nutrient": "膳食纤维",
+      "riskLevel": "medium",
+      "description": "高纤维食物减少地高辛吸收，降低血药浓度",
+      "suggestion": "地高辛应于进食前1小时或进食后2小时服用",
+      "mechanism": "膳食纤维吸附地高辛，减少其在肠道的吸收"
+    },
+    {
+      "id": "INT010",
+      "drugName": "甲状腺素片",
+      "aliases": ["levothyroxine", "优甲乐", "左甲状腺素钠"],
+      "foodCategory": "含钙食物",
+      "foodExamples": ["牛奶", "奶酪", "酸奶", "钙片", "豆浆"],
+      "nutrient": "钙离子",
+      "riskLevel": "medium",
+      "description": "钙与左甲状腺素结合形成不溶性物质，干扰吸收",
+      "suggestion": "左甲状腺素应于进食前30分钟服用，与含钙食物间隔4小时",
+      "mechanism": "左甲状腺素在胃肠道与钙形成沉淀，减少吸收"
+    },
+    {
+      "id": "INT011",
+      "drugName": "卡托普利",
+      "aliases": ["captopril", "开博通", "巯甲丙脯酸"],
+      "foodCategory": "含钾食物",
+      "foodExamples": ["香蕉", "橙子", "土豆", "菠菜", "番茄"],
+      "nutrient": "钾",
+      "riskLevel": "medium",
+      "description": "ACE抑制剂减少钾排泄，联用高钾食物可能引起高钾血症",
+      "suggestion": "控制高钾食物摄入，定期监测血钾水平",
+      "mechanism": "ACE抑制剂抑制醛固酮分泌，减少钾排泄，联用高钾食物增加高血钾风险"
+    },
+    {
+      "id": "INT012",
+      "drugName": "螺内酯",
+      "aliases": ["spironolactone", "安体舒通", "螺旋内酯"],
+      "foodCategory": "含钾食物",
+      "foodExamples": ["香蕉", "橙子", "土豆", "菠菜", "番茄"],
+      "nutrient": "钾",
+      "riskLevel": "high",
+      "description": "螺内酯为保钾利尿剂，联用高钾食物易引起严重高钾血症",
+      "suggestion": "避免高钾食物，定期监测血钾和肾功能",
+      "mechanism": "螺内酯竞争性抑制醛固酮，促进钾排泄减少，高钾食物叠加风险"
+    }
+  ]
+}

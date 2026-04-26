@@ -1,0 +1,34 @@
+{
+  "patients": [
+    {
+      "id": "P001",
+      "name": "患者A",
+      "age": 68,
+      "gender": "男",
+      "department": "心血管内科",
+      "diagnoses": ["心房颤动", "深静脉血栓史"],
+      "medications": ["华法林"],
+      "note": "高危患者，服用抗凝药，需严格监控维生素K摄入"
+    },
+    {
+      "id": "P002",
+      "name": "患者B",
+      "age": 55,
+      "gender": "女",
+      "department": "内分泌科",
+      "diagnoses": ["2型糖尿病", "高脂血症"],
+      "medications": ["阿托伐他汀"],
+      "note": "服用他汀类降脂药，需避免西柚及西柚汁"
+    },
+    {
+      "id": "P003",
+      "name": "患者C",
+      "age": 45,
+      "gender": "男",
+      "department": "消化内科",
+      "diagnoses": ["胃溃疡史"],
+      "medications": ["阿司匹林"],
+      "note": "服用阿司匹林，需限制酒精摄入"
+    }
+  ]
+}

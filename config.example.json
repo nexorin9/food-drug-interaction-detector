@@ -1,0 +1,20 @@
+{
+  "api": {
+    "port": 3000,
+    "apiKey": "your-api-key-here"
+  },
+  "log": {
+    "level": "info",
+    "directory": "logs"
+  },
+  "knowledgeBase": {
+    "path": "data"
+  },
+  "data": {
+    "path": "data"
+  },
+  "templates": {
+    "path": "templates"
+  },
+  "env": "dev"
+}

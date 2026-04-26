@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>膳食-药品相互作用检测 - 汇总仪表盘</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 头部 */
+    .header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .timestamp {
+      margin-top: 12px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* 统计卡片区域 */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .summary-card.active {
+      box-shadow: 0 0 0 3px #3498db;
+    }
+
+    .summary-card.total { border-top: 4px solid #3498db; }
+    .summary-card.high { border-top: 4px solid #e74c3c; }
+    .summary-card.medium { border-top: 4px solid #f39c12; }
+    .summary-card.low { border-top: 4px solid #27ae60; }
+    .summary-card.none { border-top: 4px solid #95a5a6; }
+
+    .summary-number {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .summary-card.total .summary-number { color: #3498db; }
+    .summary-card.high .summary-number { color: #e74c3c; }
+    .summary-card.medium .summary-number { color: #f39c12; }
+    .summary-card.low .summary-number { color: #27ae60; }
+    .summary-card.none .summary-number { color: #95a5a6; }
+
+    .summary-label {
+      font-size: 14px;
+      color: #7f8c8d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* 过滤栏 */
+    .filter-bar {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 14px;
+      color: #7f8c8d;
+      font-weight: 500;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 20px;
+      background: white;
+      color: #555;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: #3498db;
+      color: #3498db;
+    }
+
+    .filter-btn.active {
+      background: #3498db;
+      border-color: #3498db;
+      color: white;
+    }
+
+    .filter-btn .count {
+      background: rgba(255,255,255,0.3);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .filter-btn.active .count {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 8px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 20px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #3498db;
+    }
+
+    /* 患者列表 */
+    .patient-list {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .patient-list-header {
+      background: #f8f9fa;
+      padding: 16px 24px;
+      border-bottom: 1px solid #e9ecef;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .patient-list-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .patient-count {
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+
+    .patient-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .patient-table th,
+    .patient-table td {
+      padding: 14px 20px;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .patient-table th {
+      background: #f8f9fa;
+      font-weight: 600;
+      font-size: 13px;
+      color: #7f8c8d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .patient-table tbody tr {
+      transition: background 0.15s;
+    }
+
+    .patient-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .patient-table tbody tr.hidden {
+      display: none;
+    }
+
+    .patient-id {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .medications {
+      font-size: 13px;
+      color: #666;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .medications:hover {
+      white-space: normal;
+      word-break: break-all;
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .risk-badge.high {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+    }
+
+    .risk-badge.medium {
+      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+      color: white;
+    }
+
+    .risk-badge.low {
+      background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+      color: white;
+    }
+
+    .risk-badge.none {
+      background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+      color: white;
+    }
+
+    .interaction-count {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .interaction-count strong {
+      color: #2c3e50;
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: #2980b9;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: #7f8c8d;
+    }
+
+    .no-results .icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* 风险图标 */
+    .risk-icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .risk-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* 页脚 */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #7f8c8d;
+      font-size: 13px;
+    }
+
+    /* 打印友好样式 */
+    @media print {
+      body {
+        background: white;
+      }
+
+      .header {
+        background: #2c3e50 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        margin: 0;
+      }
+
+      .summary-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+
+      .filter-bar {
+        display: none;
+      }
+
+      .action-btn {
+        display: none;
+      }
+
+      .patient-table {
+        font-size: 11pt;
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 1024px) {
+      .summary-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .patient-table {
+        font-size: 12px;
+      }
+
+      .patient-table th,
+      .patient-table td {
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .summary-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <div class="header">
+      <h1>⚠️ 膳食-药品相互作用检测 - 汇总仪表盘</h1>
+      <div class="subtitle">Batch Detection Dashboard - Food-Drug Interaction Detector</div>
+      <div class="timestamp">生成时间: <%= timestamp %></div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="summary-cards">
+      <div class="summary-card total <%= currentFilter === 'all' ? 'active' : '' %>" data-filter="all">
+        <div class="summary-number"><%= summary.total %></div>
+        <div class="summary-label">总患者数</div>
+      </div>
+      <div class="summary-card high <%= currentFilter === 'high' ? 'active' : '' %>" data-filter="high">
+        <div class="summary-number"><%= summary.highRisk %></div>
+        <div class="summary-label">高危患者</div>
+      </div>
+      <div class="summary-card medium <%= currentFilter === 'medium' ? 'active' : '' %>" data-filter="medium">
+        <div class="summary-number"><%= summary.mediumRisk %></div>
+        <div class="summary-label">中危患者</div>
+      </div>
+      <div class="summary-card low <%= currentFilter === 'low' ? 'active' : '' %>" data-filter="low">
+        <div class="summary-number"><%= summary.lowRisk %></div>
+        <div class="summary-label">低危患者</div>
+      </div>
+      <div class="summary-card none <%= currentFilter === 'none' ? 'active' : '' %>" data-filter="none">
+        <div class="summary-number"><%= summary.noRisk %></div>
+        <div class="summary-label">无风险患者</div>
+      </div>
+    </div>
+
+    <!-- 过滤栏 -->
+    <div class="filter-bar">
+      <span class="filter-label">快速筛选:</span>
+      <button class="filter-btn <%= currentFilter === 'all' ? 'active' : '' %>" data-filter="all">
+        全部 <span class="count"><%= summary.total %></span>
+      </button>
+      <button class="filter-btn <%= currentFilter === 'high' ? 'active' : '' %>" data-filter="high">
+        🔴 高危 <span class="count"><%= summary.highRisk %></span>
+      </button>
+      <button class="filter-btn <%= currentFilter === 'medium' ? 'active' : '' %>" data-filter="medium">
+        🟡 中危 <span class="count"><%= summary.mediumRisk %></span>
+      </button>
+      <button class="filter-btn <%= currentFilter === 'low' ? 'active' : '' %>" data-filter="low">
+        🟢 低危 <span class="count"><%= summary.lowRisk %></span>
+      </button>
+      <button class="filter-btn <%= currentFilter === 'none' ? 'active' : '' %>" data-filter="none">
+        ⚪ 无风险 <span class="count"><%= summary.noRisk %></span>
+      </button>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索患者ID或用药...">
+      </div>
+    </div>
+
+    <!-- 患者列表 -->
+    <div class="patient-list">
+      <div class="patient-list-header">
+        <span class="patient-list-title">患者检测详情</span>
+        <span class="patient-count">显示 <span id="visibleCount"><%= patients.length %></span> / <%= patients.length %> 位患者</span>
+      </div>
+
+      <table class="patient-table">
+        <thead>
+          <tr>
+            <th>患者ID</th>
+            <th>用药列表</th>
+            <th>禁忌数</th>
+            <th>风险等级</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="patientTableBody">
+          <% if (patients.length === 0) { %>
+          <tr>
+            <td colspan="5">
+              <div class="no-results">
+                <div class="icon">📋</div>
+                <p>暂无患者数据</p>
+              </div>
+            </td>
+          </tr>
+          <% } else { %>
+          <% for (const patient of patients) { %>
+          <tr class="patient-row" data-risk="<%= patient.riskLevel %>" data-patient-id="<%= patient.patientId %>">
+            <td class="patient-id"><%= patient.patientId %></td>
+            <td class="medications" title="<%= patient.medications.join(', ') %>"><%= patient.medications.join(', ') %></td>
+            <td class="interaction-count">
+              <% if (patient.totalInteractions > 0) { %>
+              <strong><%= patient.totalInteractions %></strong> 条
+              <% } else { %>
+              无禁忌
+              <% } %>
+            </td>
+            <td>
+              <span class="risk-badge <%= patient.riskLevel %>">
+                <% if (patient.riskLevel === 'high') { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+                  </span>高危
+                <% } else if (patient.riskLevel === 'medium') { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                  </span>中危
+                <% } else if (patient.riskLevel === 'low') { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                  </span>低危
+                <% } else { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                  </span>无风险
+                <% } %>
+              </span>
+            </td>
+            <td>
+              <a href="<%= patient.reportPath %>" class="action-btn">查看详情</a>
+            </td>
+          </tr>
+          <% } %>
+          <% } %>
+        </tbody>
+      </table>
+
+      <div class="no-results" id="noResults" style="display: none;">
+        <div class="icon">🔍</div>
+        <p>未找到匹配的患者</p>
+      </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+      <p>膳食-药品相互作用检测系统 v1.0.0</p>
+    </div>
+  </div>
+
+  <script>
+    // 过滤功能
+    let currentFilter = '<%= currentFilter %>';
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    const patientRows = document.querySelectorAll('.patient-row');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const noResultsEl = document.getElementById('noResults');
+    const searchInput = document.getElementById('searchInput');
+
+    function applyFilter() {
+      const searchTerm = searchInput.value.toLowerCase();
+      let visibleCount = 0;
+
+      patientRows.forEach(row => {
+        const risk = row.getAttribute('data-risk');
+        const patientId = row.getAttribute('data-patient-id').toLowerCase();
+        const medications = row.querySelector('.medications').textContent.toLowerCase();
+
+        const matchesFilter = currentFilter === 'all' || risk === currentFilter;
+        const matchesSearch = patientId.includes(searchTerm) || medications.includes(searchTerm);
+
+        if (matchesFilter && matchesSearch) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      visibleCountEl.textContent = visibleCount;
+      noResultsEl.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // 卡片点击过滤
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+
+        // 更新按钮状态
+        filterBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll(`[data-filter="${currentFilter}"]`).forEach(b => {
+          b.classList.add('active');
+        });
+
+        applyFilter();
+      });
+    });
+
+    // 搜索功能
+    searchInput.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>

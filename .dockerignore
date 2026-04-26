@@ -1,0 +1,63 @@
+# Dependencies
+node_modules
+npm-debug.log*
+
+# Build output
+dist
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Test coverage
+coverage
+.nyc_output
+
+# Temporary files
+tmp
+temp
+.cache
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Test files
+test
+jest.config.js
+
+# ESLint/Prettier configs
+.eslintrc.json
+.prettierrc
+.prettierignore
+
+# TypeScript config (only needed for build)
+tsconfig.json
+
+# Documentation
+README.md
+*.md
+
+# Development files
+nodemon.json
+.env
+.env.*
+!</.env.example
+
+# Score files (round metadata)
+score.json

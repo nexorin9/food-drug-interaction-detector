@@ -1,0 +1,592 @@
+{
+  "foods": [
+    {
+      "name": "菠菜",
+      "aliases": [
+        "青江菜",
+        "波斯草",
+        "鹦鹉菜"
+      ],
+      "vitaminKLevel": "high",
+      "vitaminKug": 483,
+      "category": "绿叶蔬菜",
+      "otherNutrients": {
+        "维生素A": "469μg",
+        "维生素C": "28mg",
+        "铁": "2.9mg",
+        "钙": "99mg"
+      }
+    },
+    {
+      "name": "猪肝",
+      "aliases": [
+        "猪下水",
+        "猪内脏"
+      ],
+      "vitaminKLevel": "high",
+      "vitaminKug": 13,
+      "category": "动物内脏",
+      "otherNutrients": {
+        "维生素A": "6502μg",
+        "铁": "23mg",
+        "胆固醇": "288mg"
+      }
+    },
+    {
+      "name": "花椰菜",
+      "aliases": [
+        "西兰花",
+        "绿花菜"
+      ],
+      "vitaminKLevel": "high",
+      "vitaminKug": 102,
+      "category": "十字花科蔬菜",
+      "otherNutrients": {
+        "维生素C": "89mg",
+        "纤维": "2.6g"
+      }
+    },
+    {
+      "name": "羽衣甘蓝",
+      "aliases": [
+        "卷叶甘蓝",
+        "叶用芥菜"
+      ],
+      "vitaminKLevel": "high",
+      "vitaminKug": 389,
+      "category": "绿叶蔬菜",
+      "otherNutrients": {
+        "维生素A": "500μg",
+        "维生素C": "120mg",
+        "钙": "150mg"
+      }
+    },
+    {
+      "name": "莴苣",
+      "aliases": [
+        "生菜",
+        "叶用莴苣"
+      ],
+      "vitaminKLevel": "high",
+      "vitaminKug": 173,
+      "category": "绿叶蔬菜",
+      "otherNutrients": {
+        "维生素A": "148μg",
+        "维生素C": "9mg"
+      }
+    },
+    {
+      "name": "绿茶",
+      "aliases": [
+        "茶叶",
+        "绿茶粉"
+      ],
+      "vitaminKLevel": "high",
+      "vitaminKug": 1500,
+      "category": "饮品",
+      "otherNutrients": {
+        "咖啡因": "28mg",
+        "儿茶素": "EGCG"
+      }
+    },
+    {
+      "name": "牛奶",
+      "aliases": [
+        "鲜奶",
+        "纯牛奶",
+        "牛乳"
+      ],
+      "vitaminKLevel": "low",
+      "vitaminKug": 1,
+      "category": "乳制品",
+      "otherNutrients": {
+        "钙": "125mg",
+        "蛋白质": "3.2g",
+        "乳糖": "4.8g"
+      }
+    },
+    {
+      "name": "奶酪",
+      "aliases": [
+        "干酪",
+        "芝士",
+        "起司"
+      ],
+      "vitaminKLevel": "low",
+      "vitaminKug": 2.5,
+      "category": "乳制品",
+      "otherNutrients": {
+        "钙": "721mg",
+        "蛋白质": "25g",
+        "钠": "621mg"
+      }
+    },
+    {
+      "name": "酸奶",
+      "aliases": [
+        "酸乳",
+        "优格"
+      ],
+      "vitaminKLevel": "low",
+      "vitaminKug": 0.5,
+      "category": "乳制品",
+      "otherNutrients": {
+        "钙": "110mg",
+        "蛋白质": "3.5g",
+        "益生菌": "活菌"
+      }
+    },
+    {
+      "name": "豆腐",
+      "aliases": [
+        "豆浆制品",
+        "嫩豆腐",
+        "老豆腐"
+      ],
+      "vitaminKLevel": "low",
+      "vitaminKug": 2.5,
+      "category": "豆制品",
+      "otherNutrients": {
+        "钙": "350mg",
+        "蛋白质": "8g",
+        "异黄酮": "25mg"
+      }
+    },
+    {
+      "name": "西柚",
+      "aliases": [
+        "葡萄柚",
+        "朱栾"
+      ],
+      "vitaminKLevel": "none",
+      "category": "柑橘类水果",
+      "otherNutrients": {
+        "维生素C": "31mg",
+        "钾": "139mg",
+        "呋喃香豆素": "有"
+      },
+      "specialNote": "含呋喃香豆素，抑制CYP3A4酶"
+    },
+    {
+      "name": "葡萄柚",
+      "aliases": [
+        "西柚",
+        "朱栾"
+      ],
+      "vitaminKLevel": "none",
+      "category": "柑橘类水果",
+      "otherNutrients": {
+        "维生素C": "31mg",
+        "钾": "139mg"
+      },
+      "specialNote": "含呋喃香豆素，抑制CYP3A4酶"
+    },
+    {
+      "name": "胡萝卜",
+      "aliases": [
+        "红萝卜",
+        "丁香萝卜"
+      ],
+      "vitaminKLevel": "medium",
+      "vitaminKug": 14,
+      "category": "根茎类蔬菜",
+      "otherNutrients": {
+        "维生素A": "835μg",
+        "β-胡萝卜素": "高"
+      }
+    },
+    {
+      "name": "白萝卜",
+      "aliases": [
+        "萝卜",
+        "莱菔"
+      ],
+      "vitaminKLevel": "medium",
+      "vitaminKug": 16,
+      "category": "根茎类蔬菜",
+      "otherNutrients": {
+        "维生素C": "15mg",
+        "淀粉酶": "有"
+      }
+    },
+    {
+      "name": "青椒",
+      "aliases": [
+        "甜椒",
+        "灯笼椒",
+        "菜椒"
+      ],
+      "vitaminKLevel": "medium",
+      "vitaminKug": 18,
+      "category": "茄果类蔬菜",
+      "otherNutrients": {
+        "维生素C": "128mg",
+        "维生素A": "157μg"
+      }
+    },
+    {
+      "name": "西红柿",
+      "aliases": [
+        "番茄",
+        "洋柿子"
+      ],
+      "vitaminKLevel": "low",
+      "vitaminKug": 4.7,
+      "category": "茄果类蔬菜",
+      "otherNutrients": {
+        "维生素C": "14mg",
+        "番茄红素": "丰富"
+      }
+    },
+    {
+      "name": "土豆",
+      "aliases": [
+        "马铃薯",
+        "洋芋"
+      ],
+      "vitaminKLevel": "medium",
+      "vitaminKug": 15,
+      "category": "根茎类蔬菜",
+      "otherNutrients": {
+        "钾": "421mg",
+        "维生素C": "20mg",
+        "淀粉": "高"
+      }
+    },
+    {
+      "name": "香蕉",
+      "aliases": [
+        "甘蕉",
+        "芎蕉"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "热带水果",
+      "otherNutrients": {
+        "钾": "358mg",
+        "维生素B6": "0.4mg",
+        "纤维": "2.6g"
+      }
+    },
+    {
+      "name": "橙子",
+      "aliases": [
+        "柑橘",
+        "甜橙"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "柑橘类水果",
+      "otherNutrients": {
+        "维生素C": "53mg",
+        "钾": "181mg",
+        "黄酮": "有"
+      }
+    },
+    {
+      "name": "大米",
+      "aliases": [
+        "稻米",
+        "白米",
+        "粳米"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "谷物",
+      "otherNutrients": {
+        "碳水化合物": "77g",
+        "蛋白质": "7g"
+      }
+    },
+    {
+      "name": "燕麦",
+      "aliases": [
+        "燕麦片",
+        "莜麦"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "谷物",
+      "otherNutrients": {
+        "纤维": "10.6g",
+        "蛋白质": "17g",
+        "β-葡聚糖": "有"
+      },
+      "specialNote": "高纤维食物，影响地高辛吸收"
+    },
+    {
+      "name": "面粉",
+      "aliases": [
+        "小麦粉",
+        "白面"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "谷物",
+      "otherNutrients": {
+        "碳水化合物": "76g",
+        "蛋白质": "10g"
+      }
+    },
+    {
+      "name": "鸡蛋",
+      "aliases": [
+        "鸡卵",
+        "全蛋"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0.3,
+      "category": "禽蛋类",
+      "otherNutrients": {
+        "蛋白质": "13g",
+        "胆固醇": "373mg",
+        "胆碱": "294mg"
+      }
+    },
+    {
+      "name": "鸡肉",
+      "aliases": [
+        "白肉",
+        "鸡胸肉",
+        "鸡腿肉"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "禽肉类",
+      "otherNutrients": {
+        "蛋白质": "27g",
+        "脂肪": "3.6g"
+      }
+    },
+    {
+      "name": "猪肉",
+      "aliases": [
+        "白肉",
+        "猪瘦肉"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "畜肉类",
+      "otherNutrients": {
+        "蛋白质": "21g",
+        "脂肪": "6g",
+        "维生素B1": "有"
+      }
+    },
+    {
+      "name": "牛肉",
+      "aliases": [
+        "牛瘦肉",
+        "牛腩"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "畜肉类",
+      "otherNutrients": {
+        "蛋白质": "26g",
+        "铁": "2.6mg",
+        "锌": "4.8mg"
+      }
+    },
+    {
+      "name": "鱼肉",
+      "aliases": [
+        "鱼",
+        "鲜鱼"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "水产类",
+      "otherNutrients": {
+        "蛋白质": "20g",
+        "Omega-3": "有",
+        "碘": "有"
+      }
+    },
+    {
+      "name": "虾",
+      "aliases": [
+        "对虾",
+        "明虾",
+        "海虾"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "水产类",
+      "otherNutrients": {
+        "蛋白质": "24g",
+        "胆固醇": "193mg",
+        "硒": "有"
+      }
+    },
+    {
+      "name": "海带",
+      "aliases": [
+        "昆布",
+        "海草"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "海藻类",
+      "otherNutrients": {
+        "碘": "丰富",
+        "钙": "445mg",
+        "褐藻胶": "有"
+      },
+      "specialNote": "与甘草联用需谨慎"
+    },
+    {
+      "name": "紫菜",
+      "aliases": [
+        "海苔",
+        "紫菜苔"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "海藻类",
+      "otherNutrients": {
+        "碘": "丰富",
+        "蛋白质": "26g",
+        "维生素B12": "有"
+      }
+    },
+    {
+      "name": "大蒜",
+      "aliases": [
+        "蒜头",
+        "大蒜头"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "葱蒜类",
+      "otherNutrients": {
+        "大蒜素": "有",
+        "硒": "有",
+        "锰": "有"
+      },
+      "specialNote": "与何首乌等中药有禁忌"
+    },
+    {
+      "name": "洋葱",
+      "aliases": [
+        "葱头",
+        "玉葱"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "葱蒜类",
+      "otherNutrients": {
+        "槲皮素": "有",
+        "硫化物": "有"
+      }
+    },
+    {
+      "name": "韭菜",
+      "aliases": [
+        "山韭",
+        "起阳草"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "葱蒜类",
+      "otherNutrients": {
+        "维生素A": "435μg",
+        "维生素C": "21mg",
+        "膳食纤维": "3.6g"
+      }
+    },
+    {
+      "name": "茶",
+      "aliases": [
+        "茶叶",
+        "红茶",
+        "绿茶",
+        "普洱"
+      ],
+      "vitaminKLevel": "medium",
+      "vitaminKug": 30,
+      "category": "饮品",
+      "otherNutrients": {
+        "咖啡因": "有",
+        "茶多酚": "有",
+        "氟": "有"
+      }
+    },
+    {
+      "name": "咖啡",
+      "aliases": [
+        "咖啡因",
+        "美式咖啡",
+        "浓缩咖啡"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "饮品",
+      "otherNutrients": {
+        "咖啡因": "95mg",
+        "抗氧化剂": "有"
+      }
+    },
+    {
+      "name": "白酒",
+      "aliases": [
+        "烧酒",
+        "高粱酒",
+        "烈酒"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "酒精饮料",
+      "otherNutrients": {
+        "酒精": "高",
+        "热量": "高"
+      },
+      "specialNote": "与多种药物有禁忌"
+    },
+    {
+      "name": "啤酒",
+      "aliases": [
+        "麦酒",
+        "生啤"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "酒精饮料",
+      "otherNutrients": {
+        "酒精": "中",
+        "热量": "中",
+        "嘌呤": "有"
+      }
+    },
+    {
+      "name": "葡萄酒",
+      "aliases": [
+        "红酒",
+        "白葡萄酒"
+      ],
+      "vitaminKLevel": "none",
+      "vitaminKug": 0,
+      "category": "酒精饮料",
+      "otherNutrients": {
+        "酒精": "中",
+        "多酚": "有",
+        "白藜芦醇": "有"
+      }
+    },
+    {
+      "name": "豆浆",
+      "aliases": [
+        "豆奶",
+        "黄豆浆"
+      ],
+      "vitaminKLevel": "low",
+      "vitaminKug": 1,
+      "category": "豆制品",
+      "otherNutrients": {
+        "蛋白质": "4g",
+        "钙": "25mg",
+        "大豆异黄酮": "有"
+      }
+    }
+  ]
+}

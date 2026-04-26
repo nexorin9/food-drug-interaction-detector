@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>膳食-药品相互作用检测报告</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .info-section {
+      background: #ecf0f1;
+      padding: 20px 30px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: #7f8c8d;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    .summary-section {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #ddd;
+    }
+
+    .summary-card {
+      background: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .summary-card.total { border-top: 4px solid #3498db; }
+    .summary-card.high { border-top: 4px solid #e74c3c; }
+    .summary-card.medium { border-top: 4px solid #f39c12; }
+    .summary-card.low { border-top: 4px solid #27ae60; }
+
+    .summary-number {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .summary-card.total .summary-number { color: #3498db; }
+    .summary-card.high .summary-number { color: #e74c3c; }
+    .summary-card.medium .summary-number { color: #f39c12; }
+    .summary-card.low .summary-number { color: #27ae60; }
+
+    .summary-label {
+      font-size: 12px;
+      color: #7f8c8d;
+      text-transform: uppercase;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3498db;
+    }
+
+    .no-warnings {
+      text-align: center;
+      padding: 40px;
+      background: #d5f4e6;
+      border-radius: 8px;
+      color: #27ae60;
+    }
+
+    .no-warnings .icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .no-warnings .icon::before {
+      content: "✓";
+      display: inline-block;
+      width: 64px;
+      height: 64px;
+      line-height: 64px;
+      background: #27ae60;
+      color: white;
+      border-radius: 50%;
+      font-size: 32px;
+    }
+
+    .warning-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .warning-table th,
+    .warning-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #ecf0f1;
+    }
+
+    .warning-table thead th {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .warning-table tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    .warning-table tbody tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .warning-table tbody tr:hover {
+      background: #e8f6f8;
+    }
+
+    .warning-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .risk-badge.high {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+      box-shadow: 0 3px 8px rgba(231, 76, 60, 0.4);
+    }
+
+    .risk-badge.medium {
+      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+      color: white;
+      box-shadow: 0 3px 8px rgba(243, 156, 18, 0.4);
+    }
+
+    .risk-badge.low {
+      background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+      color: white;
+      box-shadow: 0 3px 8px rgba(39, 174, 96, 0.4);
+    }
+
+    .risk-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .risk-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .description-text {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .suggestion-text {
+      font-size: 13px;
+      color: #2980b9;
+      line-height: 1.5;
+    }
+
+    .food-tag {
+      display: inline-block;
+      background: #e8f4f8;
+      color: #2980b9;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin: 2px;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px 30px;
+      text-align: center;
+      font-size: 12px;
+      color: #7f8c8d;
+      border-top: 1px solid #ecf0f1;
+    }
+
+    .footer p {
+      margin-bottom: 5px;
+    }
+
+    /* 打印友好样式 */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      body {
+        background: white;
+        padding: 0;
+        font-size: 11pt;
+      }
+
+      .container {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: none;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .header {
+        background: #2c3e50 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        padding: 20px;
+        margin: -20px -20px 20px -20px;
+      }
+
+      .summary-section {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+        background: #ccc;
+        margin: 0 -20px;
+      }
+
+      .summary-card {
+        background: white;
+        padding: 15px 10px;
+        text-align: center;
+        break-inside: avoid;
+        border: 1px solid #ddd;
+      }
+
+      .summary-card.total { border-top: 4px solid #3498db; }
+      .summary-card.high { border-top: 4px solid #e74c3c; }
+      .summary-card.medium { border-top: 4px solid #f39c12; }
+      .summary-card.low { border-top: 4px solid #27ae60; }
+
+      .summary-number {
+        font-size: 24pt;
+        font-weight: bold;
+      }
+
+      .info-section {
+        background: #f5f5f5 !important;
+        padding: 15px 20px;
+        margin: 0 -20px;
+        border-bottom: 2px solid #ddd;
+      }
+
+      .content {
+        padding: 20px 0;
+      }
+
+      .section-title {
+        break-after: avoid;
+        font-size: 14pt;
+        border-bottom: 2px solid #2c3e50;
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+      }
+
+      .warning-table {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        font-size: 10pt;
+      }
+
+      .warning-table thead th {
+        background: #34495e !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .warning-table tbody tr:nth-child(odd) {
+        background: white !important;
+      }
+
+      .warning-table tbody tr:nth-child(even) {
+        background: #f9f9f9 !important;
+      }
+
+      .warning-table tbody tr:hover {
+        background: #f5f5f5 !important;
+      }
+
+      .risk-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .risk-badge.high {
+        background: #e74c3c !important;
+        color: white !important;
+      }
+
+      .risk-badge.medium {
+        background: #f39c12 !important;
+        color: white !important;
+      }
+
+      .risk-badge.low {
+        background: #27ae60 !important;
+        color: white !important;
+      }
+
+      .food-tag {
+        background: #e8f4f8 !important;
+        color: #2980b9 !important;
+        border: 1px solid #b8d4e3;
+      }
+
+      .footer {
+        background: #f8f9fa !important;
+        padding: 15px 20px;
+        margin: 20px -20px -20px -20px;
+        border-top: 2px solid #ddd;
+        font-size: 9pt;
+      }
+
+      .no-warnings {
+        background: #d5f4e6 !important;
+        border: 2px solid #27ae60;
+      }
+
+      .no-warnings .icon::before {
+        background: #27ae60 !important;
+        -webkit-print-color-adjust: exact;
+      }
+
+      /* 分页控制 */
+      tr {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .summary-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .warning-table {
+        font-size: 12px;
+      }
+
+      .warning-table th,
+      .warning-table td {
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚠️ 膳食-药品相互作用检测报告</h1>
+      <div class="subtitle">Food-Drug Interaction Detection Report</div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">检测时间</span>
+          <span class="info-value"><%= timestamp %></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">患者用药</span>
+          <span class="info-value"><%= medications.join(', ') %></span>
+        </div>
+        <% if (patientId) { %>
+        <div class="info-item">
+          <span class="info-label">患者ID</span>
+          <span class="info-value"><%= patientId %></span>
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-card total">
+        <div class="summary-number"><%= summary.totalInteractions %></div>
+        <div class="summary-label">总相互作用</div>
+      </div>
+      <div class="summary-card high">
+        <div class="summary-number"><%= summary.highRisk %></div>
+        <div class="summary-label">高危</div>
+      </div>
+      <div class="summary-card medium">
+        <div class="summary-number"><%= summary.mediumRisk %></div>
+        <div class="summary-label">中危</div>
+      </div>
+      <div class="summary-card low">
+        <div class="summary-number"><%= summary.lowRisk %></div>
+        <div class="summary-label">低危</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2 class="section-title">检测结果详情</h2>
+
+      <% if (detectedInteractions.length === 0) { %>
+      <div class="no-warnings">
+        <div class="icon">✓</div>
+        <h3>未检测到禁忌相互作用</h3>
+        <p>您的菜单与当前用药未发现已知的禁忌组合</p>
+      </div>
+      <% } else { %>
+
+      <table class="warning-table">
+        <thead>
+          <tr>
+            <th style="width: 80px;">风险等级</th>
+            <th style="width: 120px;">药品名称</th>
+            <th style="width: 100px;">禁忌食物</th>
+            <th>禁忌说明</th>
+            <th>饮食建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const interaction of detectedInteractions) { %>
+          <tr>
+            <td>
+              <span class="risk-badge <%= interaction.riskLevel %>">
+                <% if (interaction.riskLevel === 'high') { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+                  </span>高危
+                <% } %>
+                <% if (interaction.riskLevel === 'medium') { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                  </span>中危
+                <% } %>
+                <% if (interaction.riskLevel === 'low') { %>
+                  <span class="risk-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                  </span>低危
+                <% } %>
+              </span>
+            </td>
+            <td>
+              <strong><%= interaction.drugName %></strong>
+              <% if (interaction.drugAlias) { %>
+              <br><small style="color:#7f8c8d;">(<%= interaction.drugAlias %>)</small>
+              <% } %>
+            </td>
+            <td>
+              <span class="food-tag"><%= interaction.foodExample %></span>
+              <% if (interaction.nutrient) { %>
+              <br><small style="color:#7f8c8d;"><%= interaction.nutrient %></small>
+              <% } %>
+            </td>
+            <td class="description-text"><%= interaction.description %></td>
+            <td class="suggestion-text"><%= interaction.suggestion %></td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+      <% } %>
+    </div>
+
+    <div class="footer">
+      <p>本报告仅供参考，具体用药及饮食调整请遵医嘱</p>
+      <p>膳食-药品相互作用检测系统 v1.0.0</p>
+    </div>
+  </div>
+</body>
+</html>

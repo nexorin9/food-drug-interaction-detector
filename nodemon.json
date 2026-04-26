@@ -1,0 +1,11 @@
+{
+  "watch": ["src"],
+  "ext": "ts,json,ejs",
+  "ignore": ["src/**/*.test.ts", "test/**"],
+  "exec": "ts-node src/bin/cli.ts",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "verbose": true,
+  "restartable": "rs"
+}
